@@ -8,8 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
-VERSION = "1.0"
-RELEASE_SHA256 = "20e2ad4fa17f02de1e9369cbe2df0fc9f64a322523a056b8d91f5fe4a3f0b22d"
+VERSION = "1.1"
+RELEASE_SHA256 = "5dfb4f611c78bd1c4a5be48dda01527099e26e1d11c900069c9335068ec42246"
 
 
 def build():
@@ -21,7 +21,7 @@ def build():
     js = (SRC / "editor.js").read_text(encoding="utf-8")
     page = page.replace("@@CSS@@", css).replace("@@JS@@", js)
     seed = re.search(r'<script [^>]+id="data"[^>]*>(.*?)</script>', page, re.S)
-    if not seed or json.loads(seed[1]) != {"owner": "", "views": [], "rows": []}:
+    if not seed or json.loads(seed[1]) != {'owner': '', 'position': '', 'contacts': '', 'about': '', 'education': '', 'views': [], 'rows': []}:
         raise ValueError("Expected an empty profile")
     return page.encode("utf-8")
 
@@ -33,7 +33,7 @@ if __name__ == "__main__":
         if digest != RELEASE_SHA256:
             raise SystemExit("Release checksum mismatch")
     elif not sys.argv[1:]:
-        dest = ROOT / "dist" / f"cv-profile-{VERSION}.html"
+        dest = ROOT / "dist" / f"cv-service-profile-{VERSION}.html"
         dest.parent.mkdir(exist_ok=True)
         dest.write_bytes(data)
     else:

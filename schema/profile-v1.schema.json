@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CV Service Profile · JSON v1",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "profile"
+  ],
+  "properties": {
+    "format": {
+      "const": "cv-profile"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "owner",
+        "views",
+        "rows"
+      ],
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "position": {
+          "type": "string",
+          "default": ""
+        },
+        "contacts": {
+          "type": "string",
+          "default": ""
+        },
+        "about": {
+          "type": "string",
+          "default": ""
+        },
+        "education": {
+          "type": "string",
+          "default": ""
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/project"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "project": {
+      "type": "object",
+      "required": [
+        "name",
+        "when",
+        "role",
+        "problem",
+        "decision",
+        "result",
+        "proof",
+        "tags",
+        "views",
+        "private",
+        "check"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "[^\\s\\uFEFF]"
+        },
+        "when": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "problem": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "result": {
+          "type": "string"
+        },
+        "proof": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "views": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "private": {
+          "type": "boolean"
+        },
+        "check": {
+          "type": "boolean"
+        },
+        "rank": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        }
+      }
+    }
+  }
+}

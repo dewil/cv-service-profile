@@ -6,7 +6,7 @@ seed.textContent='__PROFILE_JSON__';
 const template='<!doctype html>\n'+document.documentElement.outerHTML;
 function elem(tag,text){let e=document.createElement(tag);e.textContent=text;return e}
 function button(text,action){let b=elem('button',text);b.type='button';b.onclick=action;return b}
-function alertState(t,changed){$('notice').textContent=t;$('notice').classList.toggle('changed',!!changed)}
+function alertState(t,changed){$('saveCV').textContent=t;$('notice').textContent=t;$('notice').classList.toggle('changed',!!changed)}
 function mark(){dirty=true;revision++;persist()}
 function resetFilters(){mode='';$('query').value=$('filter').value=$('skill').value=''}
 function showDetail(i){
@@ -21,7 +21,7 @@ function showDetail(i){
  if(r.check||r.private)dest.append(elem('small',[r.check?'Уточнить':'',r.private?'Внутренний':''].filter(Boolean).join(' · ')));
 }
 function render(prefer=selected){
- $('who').textContent=profile.owner||'Ваше имя';$('owner').textContent=profile.owner?'Изменить имя':'Указать имя';
+ $('who').textContent=profile.owner||'Ваше имя';$('owner').textContent=profile.owner?'Мой профиль':'Мой профиль';
  let v=$('skill').value;
  let tags=[...new Set(profile.rows.flatMap(r=>r.tags))].sort((a,b)=>a.localeCompare(b,'ru'));
  $('skill').replaceChildren(new Option('Все компетенции',''),...tags.map(t=>new Option(t,t)));$('skill').value=tags.includes(v)?v:'';
@@ -37,9 +37,11 @@ function render(prefer=selected){
 }
 const fields=['name','when','role','problem','decision','result','proof','tags','fullname'];
 function values(){return JSON.stringify([...$('form').querySelectorAll('input,textarea')].map(e=>e.type==='checkbox'?e.checked:e.value))}
+const bioKeys=['position','contacts','about','education'];
 function edit(n){
- editing=n;$('form').reset();$('error').textContent='';let row=profile.rows[n]||{};
- $('person').hidden=n!==null;$('project').hidden=n===null;$('dialogTitle').textContent=n===null?'Имя в профиле':n===-1?'Новый проект':'Редактировать проект';
+ $('form').reset();for(const k of bioKeys)$(k).value=n===null?(profile[k]??''):'';
+ editing=n;$('error').textContent='';let row=profile.rows[n]||{};
+ $('person').hidden=n!==null;$('project').hidden=n===null;$('dialogTitle').textContent=n===null?'Мой профиль':n===-1?'Новый проект':'Редактировать проект';
  for(let k of fields)$(k).value=k==='fullname'?profile.owner:k==='tags'?(row.tags||[]).join(', '):row[k]||'';
  $('private').checked=!!row.private;$('check').checked=!!row.check;
  let groups=$('groups');groups.hidden=!profile.views.length;groups.replaceChildren(elem('legend','Включить в подборку'));
@@ -51,17 +53,17 @@ $('modal').oncancel=e=>{e.preventDefault();cancel()};$('cancel').onclick=cancel;
 function tags(s){return [...new Set(s.split(',').map(t=>t.trim()).filter(Boolean))]}
 $('form').onsubmit=e=>{
  e.preventDefault();
- if(editing===null){profile.owner=$('fullname').value.trim()}
+ if(editing===null){profile.owner=$('fullname').value.trim();for(const k of bioKeys)profile[k]=$(k).value.trim()}
  else{
   if(!$('name').value.trim()){$('error').textContent='Укажите название проекта или компании.';$('name').focus();return}
   let row={...(profile.rows[editing]||{})};
   for(let k of fields)if(k!=='fullname')row[k]=k==='tags'?tags($(k).value):$(k).value.trim();
   row.check=$('check').checked;row.private=$('private').checked;
   row.views=[...$('groups').querySelectorAll('input:checked')].map(t=>t.value);
-  if(editing===-1){profile.rows.unshift(row);selected=0}else{profile.rows[editing]=row;selected=editing}
+  if(editing===-1){profile.rows.unshift(row);selected=0}else{if(chosenCV.delete(profile.rows[editing])&&!row.private&&!row.check)chosenCV.add(row);profile.rows[editing]=row;selected=editing}
   resetFilters()
  }
- $('modal').close();render();mark();window.scrollTo(0,0)
+ $('modal').close();render();mark();if(!$('builder').hidden){previewCV();return}window.scrollTo(0,0)
 };
 function portable(){
  const encoded=JSON.stringify(profile).replaceAll('<','\\u003c');
@@ -70,7 +72,7 @@ function portable(){
 $('download').onclick=()=>{
  const link=elem('a','');link.href=URL.createObjectURL(new Blob([portable()],{type:'text/html;charset=utf-8'}));
  link.download='profile-'+new Date().toISOString().slice(0,19).replaceAll(':','-')+'-'+copyId().slice(0,8)+'.html';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
- if(!target&&!localMode)dirty=false;alertState('Проверьте загрузки. Копия HTML включает все записи. '+(dirty?'В основном хранилище остались несохраненные правки.':''),dirty)
+ alertState('Проверьте загрузки. Копия HTML включает все записи. '+(dirty?'В основном хранилище остались несохраненные правки.':''),dirty)
 };
 $('add').onclick=()=>edit(-1);$('owner').onclick=()=>edit(null);
 $('query').oninput=$('filter').onchange=$('skill').onchange=()=>render();
@@ -88,9 +90,10 @@ function validate(raw){
  const strings=x=>Array.isArray(x)&&x.every(string);
  const p=data.profile;
  if(data.format!=='cv-profile'||data.version!==1||!p||!string(p.owner)||!strings(p.views)||!Array.isArray(p.rows))throw Error('format');
+ for(const key of bioKeys){if(p[key]===undefined)p[key]='';if(!string(p[key]))throw Error('format')}
  for(let r of p.rows){
   if(!r||!['name','when','role','problem','decision','result','proof'].every(k=>string(r[k]))||!r.name.trim()||!strings(r.tags)||!strings(r.views)||typeof r.private!=='boolean'||typeof r.check!=='boolean')throw Error('format');
-  if(r.rank!=null&&(typeof r.rank!=='object'||Object.values(r.rank).some(x=>!Number.isSafeInteger(x))))throw Error('format');
+  if(r.rank!=null&&(typeof r.rank!=='object'||Array.isArray(r.rank)||Object.values(r.rank).some(x=>!Number.isSafeInteger(x))))throw Error('format');
  }
  return p
 }
@@ -114,7 +117,7 @@ async function retain(value){
  }
 }
 function controls(){
- for(const id of ['add','owner','download','openData','saveData','localData','retry','resume','disconnect','jsonCopy'])$(id).disabled=busy;
+ for(const id of ['editBio','compose','add','owner','download','openData','saveData','localData','retry','resume','disconnect','jsonCopy'])$(id).disabled=busy;
  $('list').inert=busy;$('detail').inert=busy;
  $('retry').hidden=!(dirty&&(target||localMode));
  $('resume').hidden=!remembered;
@@ -159,6 +162,7 @@ async function write(h,old){
 }
 async function localWrite(start=false){
  const next=dataJSON();
+ if(new Blob([next]).size>25000000)throw Error('format');
  if(!db)throw Error('storage');
  await new Promise((ok,fail)=>{
   let tx=db.transaction('links','readwrite'),st=tx.objectStore('links'),conflict=false;
@@ -171,14 +175,14 @@ async function localWrite(start=false){
   tx.oncomplete=ok;tx.onabort=tx.onerror=()=>fail(Error(conflict?'conflict':'storage'))
  });
  previous=next;target=null;remembered=null;localMode=true;dirty=false;
- alertState('Сохранено в '+new Date().toLocaleTimeString('ru-RU')+' · этом браузере. Для переноса или перед очисткой данных скачайте копию.',false)
+ alertState('Сохранено в '+new Date().toLocaleTimeString('ru-RU')+' · в этом браузере. Для переноса или перед очисткой данных скачайте копию.',false)
 }
 function persist(){
  if(target||localMode){
   alertState('Сохраняю изменения…',true);
   return transact(()=>target?write(target,previous):localWrite())
  }
- alertState('Пока только в этой вкладке. '+(direct?'Нажмите «Создать файл данных» или выберите сохранение в браузере.':'Включите сохранение в браузере или скачайте копию.'),true);controls()
+ alertState('Данные пока только в этой вкладке. '+(direct?'Нажмите «Создать файл данных» или выберите сохранение в браузере.':'Включите сохранение в браузере или скачайте копию.'),true);controls()
 }
 function replaceOK(){return !dirty||confirm('Заменить текущий профиль и потерять несохраненные изменения?')}
 async function loadHandle(h,auto=false){
@@ -227,7 +231,7 @@ $('jsonCopy').onclick=()=>{
  let a=elem('a','');a.href=URL.createObjectURL(new Blob([dataJSON()],{type:'application/json'}));a.download='profile-'+copyId().slice(0,8)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
 async function init(){
- alertState(''+(direct?'В первый раз нажмите «Создать файл данных». Если у вас уже есть JSON, откройте его.':'Здесь доступно сохранение в браузере. Для прямой записи JSON откройте HTML в настольном Chrome или Edge.'),false);
+ alertState(''+(direct?'Если у вас еще нет профиля, нажмите «Создать файл данных». Если у вас уже есть JSON, откройте его.':'Здесь доступно сохранение в браузере. Для прямой записи JSON откройте HTML в настольном Chrome или Edge.'),false);
  await transact(async()=>{
   try{
    db=await new Promise((ok,fail)=>{
@@ -246,5 +250,102 @@ async function init(){
   }
  })
 }
-init();
 
+let sourceCV=null,chosenCV=new Set(),availableCV=[];
+$('editBio').onclick=()=>edit(null);
+function previewCV(){
+ const page=$('pageCV');page.replaceChildren();
+ const [name,role,contact,about,edu]=['owner',...bioKeys].map(k=>(profile[k]??'').trim());
+ function line(tag,txt,c='',parent=page){if(txt){let el=elem(tag,txt);el.className=c;parent.append(el)}}
+ line('h1',name);line('p',role,'targetCV');line('p',contact,'metaCV');
+ if(about){line('h2','О себе');line('p',about)}
+ const rows=availableCV.filter(r=>chosenCV.has(r)&&!r.private&&!r.check);
+ if(rows.length)line('h2','Опыт работы и проекты');
+ for(const r of rows){
+  const block=elem('div','');block.className='entry';page.append(block);
+  line('h3',r.name,'',block);line('p',[r.role,r.when].filter(Boolean).join(' · '),'metaCV',block);
+  for(const key of ['decision','result'])line('p',r[key],'',block)
+ }
+ const skills=[...new Set(rows.flatMap(r=>r.tags))];
+ if($('cvTags').checked&&skills.length){line('h2','Навыки');line('p',skills.join(' · '))}
+ if(edu){line('h2','Образование');line('p',edu)}
+ const ok=!!name&&rows.length>0;
+ $('builder').classList.toggle('ready',ok);$('cvPrint').disabled=!ok;
+ $('cvStatus').textContent=!name?'Укажите ФИО в разделе "Мой профиль".':!rows.length?'Выберите хотя бы один проект.':'Выбрано проектов: '+rows.length;
+}
+$('compose').onclick=()=>{
+ if(busy)return;
+ if(sourceCV!==profile){chosenCV.clear();sourceCV=profile;$('cvTags').checked=true}
+ availableCV=[...$('list').children].map(el=>profile.rows[+el.dataset.index]).filter(r=>r&&!r.private&&!r.check);
+ const box=$('cvChoices');box.replaceChildren();
+ $('cvHint').textContent=(availableCV.length?'Из текущей выборки. ':'Нет доступных карточек. Добавьте проект или измените фильтр. ')+'Внутренние записи, карточки с пометкой "Уточнить", задачи и источники исключены.';
+ for(const r of availableCV){
+  const label=elem('label','');label.className='pick';const cb=elem('input','');cb.type='checkbox';cb.checked=chosenCV.has(r);
+  cb.onchange=()=>{if(cb.checked)chosenCV.add(r);else chosenCV.delete(r);previewCV()};
+  label.append(cb,document.createTextNode([r.name,r.when].filter(Boolean).join(' · ')));box.append(label)
+ }
+ document.querySelector('main').hidden=true;$('builder').hidden=false;previewCV();window.scrollTo(0,0)
+};
+$('builder').oninput=previewCV;
+$('backCV').onclick=()=>{$('builder').hidden=true;$('pageCV').replaceChildren();document.querySelector('main').hidden=false;$('compose').focus()};
+$('cvPrint').onclick=async()=>{previewCV();if(!$('cvPrint').disabled){await document.fonts.ready;const title=document.title;try{document.title='Резюме';window.print()}finally{document.title=title}}};
+
+init();
+const editorBuild=2,versionURL='https://cv-service.ru/profile/releases/latest.json';
+const prefKey='cv-update:'+location.pathname+':'+seed.dataset.copy;
+let checking=false,updateRequest=null;
+function pref(){
+ try{const p=JSON.parse(localStorage.getItem(prefKey));return p?.enabled===true?p:null}catch{return null}
+}
+function validBuild(m){
+ return m?.product==='cv-profile'&&m.channel==='stable'&&Number.isSafeInteger(m.build)&&m.build>0&&typeof m.version==='string'&&/^\d{1,5}\.\d{1,5}(?:\.\d{1,5})?$/.test(m.version)
+}
+function badge(m){
+ const b=$('newVersion');b.hidden=!(validBuild(m)&&m.build>editorBuild);
+ b.textContent=b.hidden?'':'Доступна версия '+m.version+' ↗';
+ if(!b.hidden)b.title='Сборка '+m.build+'. Сначала сохраните резервную копию JSON.'
+}
+function rememberUpdate(p){
+ try{localStorage.setItem(prefKey,JSON.stringify(p));return true}catch{return false}
+}
+async function checkUpdate(manual=false){
+ if(checking)return;
+ const p=pref(),now=Date.now();
+ if(!manual&&(!p||document.hidden||navigator.onLine===false||(now>=p.last&&now-p.last<86400000)))return;
+ if(p)rememberUpdate({...p,last:now});
+ checking=true;$('checkVersion').disabled=true;
+ const state=$('updateStatus');state.textContent='Проверяю версию…';
+ const controller=new AbortController();updateRequest=controller;
+ const timer=setTimeout(()=>controller.abort(),6000);
+ try{
+  const res=await fetch(versionURL,{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'no-store',signal:controller.signal});
+  if(!res.ok)throw Error();
+  const m=await res.json();
+  if(!validBuild(m)||controller.signal.aborted)throw Error();
+  badge(m);
+  if(pref())rememberUpdate({enabled:true,last:now,release:{product:m.product,channel:m.channel,build:m.build,version:m.version}});
+  state.textContent=m.build>editorBuild?'Доступна версия '+m.version+' (сборка '+m.build+'). Перед обновлением сохраните копию JSON.':'Новых стабильных сборок нет.';
+ }catch{
+  if(updateRequest===controller)state.textContent='Проверить версию не удалось. Можно продолжать работу без интернета.';
+ }finally{clearTimeout(timer);checking=false;updateRequest=null;$('checkVersion').disabled=false}
+}
+$('checkVersion').onclick=()=>checkUpdate(true);
+$('autoVersion').onchange=e=>{
+ const on=e.target.checked;
+ if(!on){
+  updateRequest?.abort();updateRequest=null;badge(null);
+  try{localStorage.removeItem(prefKey)}catch{}
+  $('updateStatus').textContent=pref()?'Не удалось сохранить настройку. Проверьте разрешения браузера.':'Автопроверка выключена.';
+  return
+ }
+ if(!rememberUpdate({enabled:true,last:0})){e.target.checked=false;$('updateStatus').textContent='Настройки браузера недоступны. Используйте ручную проверку.';return}
+ $('updateStatus').textContent='Проверка при подключении к интернету включена.';checkUpdate()
+};
+const previousUpdate=pref();
+$('autoVersion').checked=!!previousUpdate;
+if(previousUpdate){
+ $('updateStatus').textContent='Автопроверка включена. При открытии редактор проверяет версию не чаще раза в сутки.';
+ badge(previousUpdate.release);checkUpdate()
+}
+window.addEventListener('online',()=>checkUpdate());
+document.addEventListener('visibilitychange',()=>checkUpdate());
