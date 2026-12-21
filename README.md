@@ -37,4 +37,4 @@ Run the commands above with Python 3.9+ to verify the empty release against its 
 
 ## Rights
 
-© 2026 Дмитрий Голубов. All rights reserved for the application code. The bundled fonts are distributed under the SIL Open Font License 1.1. See [Source Sans 3](src/fonts/source-sans-3-LICENSE.txt) and [Cormorant Garamond](src/fonts/cormorant-garamond-LICENSE.txt).
+© 2026 Dmitry Golubov. All rights reserved for the application code. The bundled fonts are distributed under the SIL Open Font License 1.1. See [Source Sans 3](src/fonts/source-sans-3-LICENSE.txt) and [Cormorant Garamond](src/fonts/cormorant-garamond-LICENSE.txt).
