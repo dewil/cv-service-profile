@@ -1,0 +1,11 @@
+.env*
+*.html
+*.json
+*.pdf
+*.zip
+*.log
+*.key
+*.pem
+__pycache__/
+dist/
+.DS_Store

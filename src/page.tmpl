@@ -1,0 +1,222 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';font-src data:;connect-src 'none';form-action 'none'"><title>Цифровой профиль 1.0 · CV-сервис</title>
+<style>@@CSS@@</style></head><body>
+<main><header><div><div class="title"><span id="who"></span> <button id="owner">Изменить имя</button></div><small>Цифровой профиль · Офлайн</small></div>
+<div class="bar"><button id="add" class="primary">+ Добавить проект</button><button id="download">Скачать профиль ↓</button></div></header>
+<h1>Мой профессиональный опыт</h1>
+<p>Собирайте примеры для резюме и собеседований. В каждой карточке можно отдельно описать свои решения и общий результат команды.</p>
+<div class="storage"><small id="binding">Хранение профиля</small><div class="bar"><button id="resume" hidden>Открыть предыдущий файл</button><button id="saveData">Создать файл данных</button><button id="openData">Открыть файл данных</button><button id="localData">Сохранять в браузере</button><button id="retry" hidden>Повторить запись</button></div><div id="notice" role="status"></div><details><summary>Резервная копия и перенос данных</summary>
+<p>Выбирайте новое имя при создании JSON. Для продолжения работы с существующим файлом используйте «Открыть файл данных». Браузер может запросить разрешение снова. После нажатия «Сохранить» дождитесь подтверждения записи.</p>
+<p>Перед обновлением скачайте резервную копию JSON. В новом редакторе откройте этот JSON и проверьте свои записи. Хранение в браузере привязано к этой копии редактора и этому устройству. После очистки данных браузера, переноса или переименования HTML локальные изменения могут стать недоступны. На общем компьютере этот режим лучше не использовать.</p>
+<div class="bar"><button id="jsonCopy">Резервная копия JSON ↓</button><button id="disconnect" hidden>Отключить хранение</button></div></details><input hidden type="file" id="jsonFile" accept=".json,application/json"></div>
+<nav id="views" aria-label="Подбор примеров"></nav>
+<div class="tools"><input type="search" id="query" placeholder="Поиск по опыту" aria-label="Поиск по опыту"><select id="skill" aria-label="Компетенция"></select><select id="filter" aria-label="Статус"><option value="">Все записи</option><option>Уточнить</option><option>Внутренний</option><option>Без пометки</option></select></div>
+<div id="count" aria-live="polite"></div><div class="grid"><div id="list"></div><article id="detail"></article></div>
+<footer><details><summary>Как сохранить изменения и продолжить на другом устройстве</summary>
+<p>При сохранении в JSON перенесите редактор и файл данных, затем откройте JSON через редактор. Для переноса одним файлом нажмите «Копия HTML». Это независимый снимок. Постоянное хранение для этой копии выбирается заново.</p>
+<p>В файл входят все записи, включая скрытые фильтрами и внутренние заметки. Он не зашифрован. Храните его как личный документ. Эта страница не отправляет данные в сеть.</p></details>
+
+<div class="credits"><span>© 2026 Дмитрий Голубов · <a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/">CV-сервис</a></span><span>Цифровой профиль · Версия 1.0</span><span><a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/profile/releases/">Проверить обновления</a> · <a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/profile/help/">Инструкция</a></span></div><details><summary>Лицензии шрифтов</summary><details><summary>cormorant-garamond</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) CormorantGaramond-Italic[wght].ttf: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details><details><summary>source-sans-3</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Google Inc.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details></details></footer></main>
+<dialog id="modal"><form id="form"><h2 id="dialogTitle"></h2>
+<div id="person"><label>Как вас зовут?<input id="fullname" maxlength="120" autocomplete="off"></label></div>
+<div id="project">
+<div class="twocol"><label>Проект или компания *<input id="name" maxlength="180" placeholder="Название проекта"></label><label>Период<input id="when" maxlength="90" placeholder="2024–2026"></label></div>
+<label>Моя роль<input id="role" maxlength="160" placeholder="Например, руководитель проекта"></label>
+<label>Какую задачу решали?<textarea id="problem" rows="2" placeholder="Что происходило до начала работы?"></textarea></label>
+<label>Мой вклад<textarea id="decision" rows="3" placeholder="Что вы предложили, выбрали или сделали лично?"></textarea></label>
+<label>Результат<textarea id="result" rows="3" placeholder="Что изменилось? За какой срок? Как это проверили?"></textarea></label>
+<label>Компетенции через запятую<input id="tags" placeholder="Управление, архитектура, аналитика"></label>
+<label>Чем подтверждается<input id="proof" placeholder="Например, отчет за квартал или отзыв заказчика"></label>
+<fieldset id="groups"><legend>Включить в подборку</legend></fieldset>
+<fieldset><legend>Пометки для себя</legend><label><input id="check" type="checkbox">Уточнить</label><label><input id="private" type="checkbox">Внутренний</label></fieldset>
+</div>
+<small id="error" role="alert"></small>
+<div class="actions"><button type="submit" class="primary">Сохранить</button><button type="button" id="cancel">Отмена</button></div>
+</form></dialog>
+<script type="application/json" id="data" data-copy="client-profile-v2-20261221">{"owner": "", "views": [], "rows": []}</script>
+<script>@@JS@@</script></body></html>
