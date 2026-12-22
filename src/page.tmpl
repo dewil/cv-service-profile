@@ -1,21 +1,248 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';font-src data:;img-src data:;connect-src https://cv-service.ru/profile/releases/latest.json;form-action 'none'"><link rel="icon" type="image/png" href="data:image/png;base64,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"><title>Цифровой профиль · 1.1.1 · Сборка 3 · CV-сервис</title>
-<style>@@CSS@@</style></head><body>
-<main><header><div><div class="title"><span id="who"></span> <button id="owner">Мой профиль</button></div><small>Цифровой профиль · 1.1.1</small> <a id="newVersion" hidden href="https://cv-service.ru/profile/releases/" rel="noopener noreferrer" target="_blank"></a><details id="versions"><summary>Обновления</summary><p>Проверка обращается к cv-service.ru. Сайт видит IP-адрес и сведения о браузере. Карточки, контакты и файл JSON остаются у вас.</p><label><input id="autoVersion" type="checkbox" autocomplete="off"> Проверять при открытии не чаще раза в сутки</label><button id="checkVersion">Проверить сейчас</button><small id="updateStatus" role="status">Автопроверка выключена.</small><a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/profile/releases/">История версий ↗</a></details></div>
-<div class="bar"><button id="add" class="primary">+ Добавить проект</button><button id="compose">Резюме в PDF</button><button id="download">Скачать профиль ↓</button></div></header>
-<h1>Мой профессиональный опыт</h1>
-<p>Собирайте примеры для резюме и собеседований. В каждой карточке можно отдельно описать свои решения и общий результат команды.</p>
-<div class="storage"><small id="binding">Хранение профиля</small><div class="bar"><button id="resume" hidden>Открыть предыдущий файл</button><button id="saveData">Создать файл данных</button><button id="jsonCopy">Скачать JSON ↓</button><button id="openData">Открыть файл данных</button><button id="localData">Сохранять в браузере</button><button id="retry" hidden>Повторить запись</button></div><div id="notice" role="status"></div><details><summary>Резервная копия и перенос данных</summary>
-<p>Выбирайте новое имя при создании JSON. Для продолжения работы с существующим файлом используйте «Открыть файл данных». Браузер может запросить разрешение снова. После нажатия «Сохранить» дождитесь подтверждения записи.</p>
-<p>Перед обновлением скачайте резервную копию JSON. В новом редакторе откройте этот JSON и проверьте свои записи. Хранение в браузере привязано к этой копии редактора и этому устройству. После очистки данных браузера, переноса или переименования HTML локальные изменения могут стать недоступны. На общем компьютере этот режим лучше не использовать.</p>
-<div class="bar"><button id="disconnect" hidden>Отключить хранение</button></div></details><input hidden type="file" id="jsonFile" accept=".json,application/json"></div>
-<nav id="views" aria-label="Подбор примеров"></nav>
-<div class="tools"><input type="search" id="query" placeholder="Поиск по опыту" aria-label="Поиск по опыту"><select id="skill" aria-label="Компетенция"></select><select id="filter" aria-label="Статус"><option value="">Все записи</option><option>Уточнить</option><option>Внутренний</option><option>Без пометки</option></select></div>
-<div id="count" aria-live="polite"></div><div class="grid"><div id="list"></div><article id="detail"></article></div>
-<footer><details><summary>Как сохранить изменения и продолжить на другом устройстве</summary>
-<p>При сохранении в JSON перенесите редактор и файл данных, затем откройте JSON через редактор. Для переноса одним файлом нажмите «Копия HTML». Это независимый снимок. Постоянное хранение для этой копии выбирается заново.</p>
-<p>В файл входят все записи, включая скрытые фильтрами и внутренние заметки. Он не зашифрован. Храните его как личный документ. Проверка версии не передает содержимое профиля.</p></details>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="@@CSP@@"><link rel="icon" type="image/png" href="data:image/png;base64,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"><meta name="robots" content="noindex,nofollow"><title>Редактор резюме · Цифровой профиль</title>
+<style>@@CSS@@</style></head><body spellcheck="false">
+<main>@@NAV@@
+<header class="betaTop"><div><b>Цифровой профиль</b> <span class="beta">2.0</span></div><a href="https://cv-service.ru/profile/help/" target="_blank" rel="noopener noreferrer">Как составить резюме ↗</a></header>
+<section class="welcome" id="firstSteps"><div><h1>Один опыт, разные резюме</h1>
+<p>Запишите места работы один раз. Для каждой вакансии выберите достижения и напишите свое вступление. Компании и даты останутся в резюме.</p>
+<button type="button" class="primary" id="demo">Посмотреть пример с двумя резюме</button></div>
+<div class="betaInfo"><b>Уже работали с редактором?</b><p>Откройте сохранённый файл профиля. Подойдут обе версии. Исходный файл останется у вас.</p>
+<button id="startOpen" type="button">Открыть файл профиля</button></div></section>
+<details hidden id="transfer"><summary>Перенос из прежней версии</summary><p>Если вы сохраняли профиль в этом браузере, выберите, откуда его перенести. Откроется копия.</p><div class="bar"><button id="fromOld">Версия 1.x</button><button id="fromBeta">Бета 2.0</button></div></details>
+<p id="shortStart" hidden>Сохраните профиль для себя. В нём все варианты и личные заметки. Работодателю отправьте резюме в PDF.</p>
+<div id="demoNote" hidden><span>Учебный пример. Переключите резюме "Управление" и "Учет", затем сравните их в PDF.</span><button id="endDemo">Закрыть пример</button></div>
+<section id="variantBox">
+<div class="vtop"><label for="variantSelect">Мои резюме</label><select id="variantSelect"></select>
+<button id="newVariant" type="button">+ Новое резюме</button><button id="copyVariant" type="button">Создать копию</button>
+<button id="removeVariant" type="button">Удалить вариант</button></div>
+<div class="vintro"><div><small id="variantCount"></small><h2 id="variantHeadline"></h2><p id="variantIntro"></p></div>
+<div class="vactions"><button id="editVariant">Изменить вступление</button><button id="compose" class="primary">Посмотреть резюме и PDF →</button></div></div>
+</section>
+<div class="personal"><div><img hidden id="avatar" alt=""> <b id="who"></b><button id="owner">Мои данные</button></div>
+<button id="add" class="primary">+ Место работы</button></div>
+<section class="privacy betaSave">
+<div class="bar"><button id="jsonCopy">Сохранить профиль на устройство ↓</button><button id="openData">Открыть файл профиля</button><label><input id="localData" type="checkbox" autocomplete="off"> Запомнить в браузере</label><button id="resetWeb">Очистить профиль 2.0</button></div>
+<small id="binding" role="status"></small>
+<details><summary>Как хранятся мои данные?</summary>
+<p>Файл профиля 2.0 содержит все варианты и личные заметки. Версия 1.x его не откроет. Если вы перешли с прежней версии, сохраните старый файл отдельно. Очистка профиля 2.0 не удаляет записи прежних версий.</p>
+<small>Редактор не отправляет ваши записи на сервер. На чужом компьютере не включайте сохранение в браузере. Если очистить данные браузера, его копия исчезнет.</small></details>
+<details id="fileTools" hidden><summary>Сохранять изменения в одном файле</summary>
+<p>Выберите существующий профиль или создайте файл для текущих записей. Пока файл подключен, редактор записывает в него изменения после сохранения карточки. Перед переходом к другому профилю отключите файл.</p>
+<p id="fileHint" hidden>Сначала сохраните профиль на устройство и отключите сохранение в браузере. Записи останутся во вкладке.</p><button id="resumeFile" hidden>Подключить прежний файл</button>
+<button id="bindFile">Открыть и обновлять файл</button><button id="saveData">Сохранить как…</button>
+<label id="rememberLabel" hidden><input type="checkbox" autocomplete="off" id="rememberFile"> Запомнить связь с файлом на этом устройстве</label>
+<button id="retry" hidden>Повторить запись</button><button id="disconnect" hidden>Отключить файл</button>
+</details>@@EXTRA@@
+<p id="notice" role="status"></p><input hidden type="file" id="jsonFile" accept=".json,application/json"></section>
 
-<div class="credits"><span>© 2026 <a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/">CV-сервис</a></span><span>Цифровой профиль · 1.1.1 · Сборка 3</span><span><a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/profile/releases/">Обновления</a> · <a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/profile/help/">Инструкция</a> · <a href="https://cv-service.ru/profile/#feedback" target="_blank" rel="noopener noreferrer">Обратная связь</a></span></div><details><summary>Лицензии шрифтов</summary><details><summary>cormorant-garamond</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) CormorantGaramond-Italic[wght].ttf: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+<details class="loadResume"><summary>Загрузить резюме с hh.ru или вставить текст</summary><div class="hh"><div><b>У вас уже есть резюме?</b>
+<ol><li>Скачайте резюме с hh.ru в PDF.</li><li>Нажмите "Выбрать файл резюме" и откройте скачанный файл.</li></ol>
+<p>Нет файла? Скопируйте текст резюме и нажмите "Вставить текст".</p>
+<small>Подойдут PDF с текстом, RTF и DOC из hh.ru в формате RTF. DOCX пока поддерживается частично.</small><small id="hhStatus" role="status"></small></div><div class="importButtons"><button id="importHH">Выбрать файл резюме</button><button id="pasteResume">Вставить текст</button></div><input id="hhFile" type="file" accept=".doc,.rtf,.pdf,.docx,application/pdf,application/rtf,text/rtf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden></div>
+</details>
+<h2>Места работы</h2><p id="timeline"></p>
+<nav id="views" aria-label="Подбор примеров"></nav>
+<div class="tools"><input type="search" id="query" placeholder="Поиск по опыту" aria-label="Поиск по опыту"><select id="skill" aria-label="Компетенция"></select><select id="filter" aria-label="Статус"><option value="">Все записи</option><option value="Уточнить">Требует уточнения</option><option value="Внутренний">Только для себя</option><option>Без пометки</option></select></div>
+<div id="count" aria-live="polite"></div><div class="grid"><div id="list"></div><article id="detail"></article></div>
+<footer class="sitefoot"><details><summary>О редакторе и лицензиях</summary><details><summary>pdfmake и Roboto</summary><pre style="white-space:pre-wrap">The MIT License (MIT)
+
+Copyright (c) 2014-2015 bpampuch
+              2016-2025 liborm85
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the &quot;Software&quot;), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Roboto, Copyright Google. Apache License 2.0, текст ниже.</pre></details><details><summary>PDF.js 5.4.624</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+</pre></details><details><summary>Лицензии шрифтов</summary><details><summary>cormorant-garamond</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant) CormorantGaramond-Italic[wght].ttf: Copyright 2015 The Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
@@ -201,35 +428,65 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
-</pre></details></details></footer></main>
-<dialog id="modal"><form id="form"><h2 id="dialogTitle"></h2>
-<div id="person"><label>ФИО<input id="fullname" maxlength="120" autocomplete="off"></label>
-<label>Желаемая должность<input id="position" placeholder="Например, аналитик данных"></label>
+</pre></details></details></details><div class="credits"><span>© 2026 <a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/">CV-сервис</a></span><span>Цифровой профиль · @@LABEL@@</span><span><a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/profile/">О редакторе</a> · <a target="_blank" rel="noopener noreferrer" href="https://cv-service.ru/profile/help/">Инструкция</a> · <a href="https://cv-service.ru/profile/#feedback" target="_blank" rel="noopener noreferrer">Обратная связь</a></span></div></footer></main>
+<dialog id="pasteDialog"><div class="review"><label>Вставьте текст резюме<textarea id="pasteInput" maxlength="400000" rows="12"></textarea></label><div class="bar"><button id="pasteApply" class="primary">Показать черновик</button><button id="pasteCancel">Отмена</button></div></div></dialog><dialog id="reviewHH" aria-labelledby="reviewTitle"><div class="review">
+<h2 id="reviewTitle">Проверьте, все ли верно</h2><p id="parseNote" hidden></p><p id="reviewInfo" aria-live="polite"></p>
+<p>Проверьте названия компаний, даты и описание вашей работы. После импорта откройте каждую карточку, проверьте ее и снимите пометку "Требует уточнения". Если весь текст попал в одну внутреннюю запись, выделите проекты отдельно. Не включайте исходный текст целиком в PDF.</p>
+<details id="sourceBlock"><summary>Текст из резюме</summary><label>Выделите описание работы в тексте и нажмите "Добавить карточку".<textarea id="sourceResume" readonly></textarea></label><button id="newJob">Добавить карточку</button></details><div id="photoChoices"></div><div id="reviewFields"></div><h3>Места работы</h3><small>Нажмите на название, чтобы проверить описание или исключить запись.</small><div id="reviewJobs"></div>
+<p id="hhWarning"></p><div class="actions"><small id="reviewError" role="status"></small><button id="applyHH" class="primary">Перенести в профиль</button><button id="downloadHH">Сохранить черновик на устройство</button><button id="cancelHH">Отмена</button></div></div></dialog>
+<dialog id="askStorage" aria-labelledby="askText"><div class="askBox"><p id="askText"></p><div class="bar"><button id="noStorage" type="button">Отмена</button><button type="button" class="primary" id="yesStorage">Подтвердить</button></div></div></dialog>
+<dialog id="variantDialog"><form id="variantForm">
+<h2 id="variantHeading"></h2>
+<label>Название для себя<input id="variantName" required placeholder="Например, Управление"></label>
+<small>Название не попадает в PDF.</small>
+<label>Желаемая должность<input id="variantRole" placeholder="Например, Старший продавец"></label>
+<label>О себе<textarea rows="5" id="variantAbout" placeholder="Какой опыт пригодится именно на этой работе?"></textarea></label>
+<small>Эти поля меняются только в выбранном резюме. Имя, контакты, образование и места работы общие.</small>
+<p role="alert" id="variantErr"></p><div class="actions"><button class="primary" id="applyVariant" type="submit">Сохранить вариант</button><button type="button" id="cancelVariant">Отмена</button></div>
+</form></dialog>
+<dialog id="achievementDialog"><form id="achievementForm">
+<h2 id="achievementHeading"></h2><p id="achievementContext"></p>
+<label>Что вы сделали и что изменилось?<textarea id="achievementText" rows="5" required placeholder="Например, сократил время проверки поставки с двух часов до получаса."></textarea></label>
+<p role="alert" id="achievementErr"></p><div class="actions"><button class="primary" id="applyAchievement" type="submit">Сохранить достижение</button><button type="button" id="cancelAchievement">Отмена</button></div>
+</form></dialog>
+<dialog id="modal"><form id="form" autocomplete="off"><h2 id="dialogTitle"></h2>
+<div id="person"><div class="portraitBar"><img id="portrait" hidden alt="Ваше фото"><div><button id="choosePhoto" type="button">Добавить фото</button> <button type="button" id="removePhoto" hidden>Удалить фото</button><small>JPG, PNG или WebP до 10 МБ. Фото попадет в файл профиля. Для PDF его можно включить отдельно.</small></div></div><input hidden id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"><label id="skillLabel" hidden>Навыки из резюме, по одному в строке<textarea id="hhSkills"></textarea><small>Чтобы навык попал в резюме, укажите его в карточке места работы или проекта.</small></label><label>ФИО<input id="fullname" maxlength="120" autocomplete="off"></label>
+<label hidden>Желаемая должность<input id="position" placeholder="Например, аналитик данных"></label>
 <label>Контакты<textarea rows="2" id="contacts" placeholder="Почта, телефон или ссылка"></textarea></label>
-<label>О себе<textarea rows="4" id="about" placeholder="В чем ваша специализация?"></textarea></label>
+<label hidden>О себе<textarea rows="4" id="about" placeholder="В чем ваша специализация?"></textarea></label>
 <label>Образование<textarea rows="3" id="education" placeholder="Учебное заведение, специальность, год"></textarea></label>
-<small>Все заполненные поля войдут в резюме, файл JSON и копию HTML. Укажите только те контакты, которые готовы показать работодателю.</small></div>
-<div id="project">
-<div class="twocol"><label>Проект или компания *<input id="name" maxlength="180" placeholder="Название проекта"></label><label>Период<input id="when" maxlength="90" placeholder="2024–2026"></label></div>
+<small>Имя, контакты и образование войдут во все варианты. Укажите только те контакты, которые готовы показать работодателю.</small></div>
+<div id="project"><small>Правки отразятся во всех вариантах с этой записью. "Мой вклад" и "Результат" можно выбрать вместе. Отдельные достижения добавляются после сохранения.</small>
+<label>Проект или компания *<input id="name" maxlength="180" placeholder="Название проекта"></label>
+<fieldset id="employmentDates"><legend>Период работы</legend>
+<small id="oldWhen"></small>
+<div class="dates"><div><b>Начало</b><div><select id="startMonth" aria-label="Месяц начала"></select><input id="startYear" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" aria-label="Год начала" placeholder="2021"></div></div>
+<div><b>Окончание</b><div><select id="endMonth" aria-label="Месяц окончания"></select><input id="endYear" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" aria-label="Год окончания" placeholder="2024"></div></div></div>
+<label><input id="currentJob" type="checkbox">Работаю по настоящее время</label>
+<small>Если не помните месяц, выберите "Только год". Для работы в пределах одного года укажите его в обоих полях.</small>
+<div id="tenure" role="status"></div><div id="dateError" role="alert"></div></fieldset>
 <label>Моя роль<input id="role" maxlength="160" placeholder="Например, руководитель проекта"></label>
-<label>Какую задачу решали?<textarea id="problem" rows="2" placeholder="Что происходило до начала работы?"></textarea></label>
+<label>Какую задачу решали? (только для себя)<textarea id="problem" rows="2" placeholder="Что происходило до начала работы?"></textarea></label>
 <label>Мой вклад<textarea id="decision" rows="3" placeholder="Что вы предложили, выбрали или сделали лично?"></textarea></label>
 <label>Результат<textarea id="result" rows="3" placeholder="Что изменилось? За какой срок? Как это проверили?"></textarea></label>
 <label>Компетенции через запятую<input id="tags" placeholder="Управление, архитектура, аналитика"></label>
-<label>Чем подтверждается<input id="proof" placeholder="Например, отчет за квартал или отзыв заказчика"></label>
+<label>Чем подтверждается (только для себя)<input id="proof" placeholder="Например, отчет за квартал или отзыв заказчика"></label>
 <fieldset id="groups"><legend>Включить в подборку</legend></fieldset>
-<fieldset><legend>Пометки для себя</legend><label><input id="check" type="checkbox">Уточнить</label><label><input id="private" type="checkbox">Внутренний</label></fieldset>
+<fieldset><legend>Пометки для себя</legend><label><input id="check" type="checkbox">Требует уточнения</label><label><input id="private" type="checkbox">Только для себя</label></fieldset>
 </div>
 <small id="error" role="alert"></small>
-<div class="actions"><button type="submit" class="primary">Сохранить</button><button type="button" id="cancel">Отмена</button></div>
+<div class="actions"><button type="submit" class="primary">Применить изменения</button><button type="button" id="cancel">Отмена</button></div>
 </form></dialog>
 <section hidden id="builder">
 <div class="bar"><button id="backCV">← К профилю</button><b>Резюме для отклика</b></div>
 <div class="layout"><aside>
-<small id="saveCV" role="status"></small><button id="editBio">Изменить профиль</button><small>Данные из профиля появятся во всех версиях резюме.</small><h3>Выберите проекты</h3><small id="cvHint"></small><div id="cvChoices"></div>
-<label class="pick"><input id="cvTags" type="checkbox" checked>Показать навыки</label>
-</aside><div><div class="caption"><small>Проверьте текст, в том числе названия компаний. В окне печати выберите формат A4 и "Сохранить как PDF" и отключите колонтитулы, чтобы не печатать адрес файла.</small>
-<button class="primary" id="cvPrint" disabled>Сохранить в PDF</button><small id="cvStatus" role="status"></small></div>
+<small id="saveCV" role="status"></small><label>Вариант резюме<select id="printVariant"></select></label>
+<div class="bar"><button id="editIntro">Изменить вступление</button><button id="editBio">Мои данные</button></div>
+<h3>Какие достижения показать?</h3><small id="cvHint">Места работы без пометок остаются в резюме. Если не выбрать достижения, останутся только название, период и должность.</small>
+<div id="cvChoices"></div>
+<label class="pick" id="showPhoto" hidden><input type="checkbox" id="cvPhoto">Добавить фото в PDF</label><label class="pick"><input id="cvTags" type="checkbox">Показать навыки мест работы с выбранными достижениями</label>
+</aside><div><div class="caption"><small>Проверьте резюме и скачайте PDF для работодателя. Кнопка «Печать» откроет системное окно печати.</small>
+<button class="primary" id="cvDownload" disabled>Скачать PDF</button><button id="cvPrint" disabled>Печать</button><small id="cvStatus" role="status"></small></div>
 <div id="pageCV"></div></div></div></section>
-<script type="application/json" id="data" data-copy="cv-service-profile-1.1.1">{"owner": "", "position": "", "contacts": "", "about": "", "education": "", "views": [], "rows": []}</script>
+<script type="application/json" id="data" data-copy="@@ID@@">{"owner": "", "position": "", "contacts": "", "about": "", "education": "", "views": [], "rows": []}</script>
 <script>@@JS@@</script></body></html>

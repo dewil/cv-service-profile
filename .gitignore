@@ -11,3 +11,8 @@ dist/
 .DS_Store
 !schema/profile-v1.schema.json
 !schema/example.json
+!version.json
+*.htm
+*.bak
+*.crswap
+.venv/

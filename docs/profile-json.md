@@ -1,4 +1,4 @@
-# Файл цифрового профиля
+# Файл цифрового профиля · версия 1 (архив)
 
 [JSON Schema, Draft 2020-12](../schema/profile-v1.schema.json) · [Пример с вымышленными данными](../schema/example.json) · [English](#english)
 
