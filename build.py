@@ -8,8 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 SRC = ROOT / "src"
-VERSION = "1.1"
-RELEASE_SHA256 = "5dfb4f611c78bd1c4a5be48dda01527099e26e1d11c900069c9335068ec42246"
+VERSION = "1.1.1"
+RELEASE_SHA256 = "fdfbaef4caa81c7378cf944fc0c51def690bfe5211e525f21e762b1c54c892de"
 
 
 def build():

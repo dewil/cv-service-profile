@@ -291,7 +291,7 @@ $('backCV').onclick=()=>{$('builder').hidden=true;$('pageCV').replaceChildren();
 $('cvPrint').onclick=async()=>{previewCV();if(!$('cvPrint').disabled){await document.fonts.ready;const title=document.title;try{document.title='Резюме';window.print()}finally{document.title=title}}};
 
 init();
-const editorBuild=2,versionURL='https://cv-service.ru/profile/releases/latest.json';
+const editorBuild=3,versionURL='https://cv-service.ru/profile/releases/latest.json';
 const prefKey='cv-update:'+location.pathname+':'+seed.dataset.copy;
 let checking=false,updateRequest=null;
 function pref(){
